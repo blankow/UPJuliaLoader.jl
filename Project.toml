@@ -1,13 +1,25 @@
 name = "UPJuliaLoader"
-uuid = "fd6a1f21-8cc2-4c23-91f7-2eb7ee068d01"
-authors = ["Ben Lankow <ben.lankow@gmail.com> and contributors"]
-version = "1.0.0-DEV"
+uuid = "00000000-0000-0000-0000-000000000001"
+version = "0.1.0"
+authors = ["UberPhys"]
+depends = ["DataFrames", "CSV", "MAT", "Dates", "Printf"]
+
+[deps]
+CSV = "336ed68f-0bac-5ca0-87d4-7b16caf5d00b"
+DataFrames = "a93c6f00-e57d-5684-b7b6-d8193f3e46c0"
+Dates = "ade2ca70-3891-5945-98fb-dc099432e06a"
+Glob = "c27321d9-0574-5035-807b-f59d2c89b15c"
+MAT = "23992714-dd62-5051-b70f-ba57cb901cac"
+NPZ = "15e1cf62-19b3-5cfa-8e77-841668bca605"
+Printf = "de0858da-6303-5e67-8744-51eddeeeb8d7"
+XLSX = "fdbf4ff8-1666-58a4-91e7-1b58723a45e0"
 
 [compat]
-julia = "1.10.10"
-
-[extras]
-Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
-
-[targets]
-test = ["Test"]
+CSV = "0.10.15"
+DataFrames = "1.8.1"
+Dates = "1.11.0"
+Glob = "1.4.0"
+MAT = "0.11.4"
+NPZ = "0.4.3"
+Printf = "1.11.0"
+XLSX = "0.10.4"
