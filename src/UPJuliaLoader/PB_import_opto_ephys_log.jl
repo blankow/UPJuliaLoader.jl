@@ -25,6 +25,9 @@ function PB_import_opto_ephys_log(; rat_subset="", date_subset=nothing)
     for rat in Rats
         df = DataFrame(XLSX.gettable(xlsx[rat])...)
         df.Date = DateTime.(df.Date)
+        if :sessid in names(df)
+            df.sessid = Int.(df.sessid)
+        end
         Log[rat] = df
     end
     # Delete rows without a date

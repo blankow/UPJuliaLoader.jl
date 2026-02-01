@@ -1,6 +1,6 @@
 module UPJuliaLoader
 
-using DataFrames, CSV, MAT, Dates, Printf
+using DataFrames, CSV, MAT, Dates, Printf, Statistics
 
 include("UPJuliaLoader/add_first_click_state_to_Trials.jl")
 include("UPJuliaLoader/add_first_click_state.jl")
@@ -27,7 +27,7 @@ include("UPJuliaLoader/get_wait_for_spoke_time.jl")
 include("UPJuliaLoader/group_spike_times.jl")
 include("UPJuliaLoader/import_implant_table_to_Cells.jl")
 include("UPJuliaLoader/join_cells_files.jl")
-include("UPJuliaLoader/listofhelperfunctions.jl")
+# include("UPJuliaLoader/listofhelperfunctions.jl")
 include("UPJuliaLoader/load_Cells_files.jl")
 include("UPJuliaLoader/load_saved_data_of_session.jl")
 include("UPJuliaLoader/load_trials.jl")
@@ -51,7 +51,11 @@ include("UPJuliaLoader/PB_sort_stimPeriods.jl")
 include("UPJuliaLoader/remove_trials_from_spikes.jl")
 include("UPJuliaLoader/remove_trials.jl")
 include("UPJuliaLoader/resolve_mult_sess_per_day.jl")
+include("UPJuliaLoader/get_brain_regions.jl")
 
-export load_Cells_files, join_cells_files
+include("UPJuliaLoader/get_inclusion_criteria.jl")
+include("UPJuliaLoader/apply_inclusion_criteria.jl")
+
+export load_Cells_files, join_cells_files, apply_inclusion_criteria
 
 end # module

@@ -6,11 +6,11 @@ Trial indices will be the same, as determined by matching trialnumindicator stat
 """
 function patch_trials(Trials::Dict; newTrials=nothing, check_flag=true)
     if newTrials === nothing
-        newTrials = PB_process_data(Trials[:rat][1], Trials[:sess_date][1]; limit_to_log=false, sessids=Trials[:sessid][1])
+        newTrials = PB_process_data(Trials["rat"][1], Trials["sess_date"][1]; limit_to_log=false, sessids=Trials["sessid"][1])
     end
-    tnts_new = round.(newTrials[:stateTimes][:sending_trialnum], digits=3)
-    tnts_old = round.(Trials[:stateTimes][:sending_trialnum], digits=3)
-    idx1 = .!in.(tnts_new, Ref(tnts_old))
+    tnts_new = round.(newTrials["stateTimes"]["sending_trialnum"], digits=3)
+    tnts_old = round.(Trials["stateTimes"]["sending_trialnum"], digits=3)
+    idx1 = vec(.!in.(tnts_new, Ref(tnts_old)))
     newTrials = remove_trials(newTrials, idx1)
     if check_flag
         check_agreement(Trials, newTrials)
@@ -24,30 +24,40 @@ function patch_trials(Trials::Dict; newTrials=nothing, check_flag=true)
 end
 
 function check_agreement(old::Dict, new::Dict)
-    fields = union(collect(keys(new)), collect(keys(new[:stateTimes])))
-    fields = filter(f -> f != :stateTimes, fields)
+    fields = union(collect(keys(new)), collect(keys(new["stateTimes"])))
+    fields = filter(f -> f != "stateTimes", fields)
     for field in fields
         match = trues(1)
         if haskey(old, field)
             new_val = new[field]
-            if length(old[field]) != length(new_val)
-                if field == :trial_type
+            old_val = old[field]
+            if length(old_val) != length(new_val)
+                if field == "trial_type"
                     @warn "old and new trials have different sizes for field $field."
                     match = trues(1)
                 else
                     error("old and new trials have different sizes for field $field.")
                 end
             else
-                match = [isequal(old[field][i], new_val[i]) for i in 1:length(new_val)]
+                if (isa(old_val, AbstractArray) && isa(new_val, AbstractArray))
+                    match = [isequal(old_val[i], new_val[i]) for i in 1:length(new_val)]
+                else
+                    match = [isequal(old_val, new_val)]
+                end
             end
-        elseif haskey(old[:stateTimes], field)
-            new_val = new[:stateTimes][field]
-            if length(old[:stateTimes][field]) != length(new_val)
+        elseif haskey(old["stateTimes"], field)
+            new_val = new["stateTimes"][field]
+            old_val = old["stateTimes"][field]
+            if length(old_val) != length(new_val)
                 error("old and new trials have different sizes for field $field.")
             else
-                match = [isequal(old[:stateTimes][field][i], new_val[i]) for i in 1:length(new_val)]
+                if (isa(old_val, AbstractArray) && isa(new_val, AbstractArray))
+                    match = [isequal(old_val[i], new_val[i]) for i in 1:length(new_val)]
+                else
+                    match = [isequal(old_val, new_val)]
+                end
             end
-        elseif haskey(new, field) || haskey(new[:stateTimes], field)
+        elseif haskey(new, field) || haskey(new["stateTimes"], field)
             # warning("$field is not a field of old Trials or stateTimes.")
             match = trues(1)
         else

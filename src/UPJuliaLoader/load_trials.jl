@@ -14,24 +14,24 @@ Returns:
 function load_trials(recording_id::String; jukebox_prefix::String="")
     jukebox_prefix = get_jukebox_prefix(jukebox_prefix)
     println("Loading Trial structure.")
-    try
-        # Placeholder for bdata connection and PB_process_data logic
-        # Replace with actual implementation if available
-        rat = extract_rat_from_path(recording_id)
-        sess_date = extract_sessiondate_from_path(recording_id)
-        sessid = resolve_mult_sess_per_day(rat, sess_date; multi_sess_rule="ask")
-        Trials = PB_process_data(rat, sess_date; limit_to_log=false, sessids=sessid, jukebox_prefix=jukebox_prefix)
-        println("Successfully built new Trial structure from raw protocol data for sessid $sessid.")
-        return Trials
-    catch e
-        @warn "Could not build new Trial structure from raw protocol data. Looking instead on jukebox for newer Trials.mat file." exception=(e, catch_backtrace())
+    # try
+    #     # Placeholder for bdata connection and PB_process_data logic
+    #     # Replace with actual implementation if available
+    #     rat = extract_rat_from_path(recording_id)
+    #     sess_date = extract_sessiondate_from_path(recording_id)
+    #     sessid = resolve_mult_sess_per_day([rat], [sess_date]; multi_sess_rule="ask")
+    #     Trials = PB_process_data([rat]; dates=[sess_date], limit_to_log=false, sessids=sessid, jukebox_prefix=jukebox_prefix)
+    #     println("Successfully built new Trial structure from raw protocol data for sessid $sessid.")
+    #     return Trials
+    # catch e
+    #     @warn "Could not build new Trial structure from raw protocol data. Looking instead on jukebox for newer Trials.mat file." exception=(e, catch_backtrace())
         cells_path = locate_Cells_files(recording_id; duplicate_resolution_mode="return_most_recent", jukebox_prefix=jukebox_prefix)
         Trials = Any[]
         for cp in cells_path
             push!(Trials, get_trials_for_spike_sort_run(dirname(cp)))
         end
         return Trials
-    end
+    # end
 end
 
 function extract_rat_from_path(path::String)
@@ -79,7 +79,7 @@ function list_files_by_pattern(path::String, pattern::String)
         return String[], Date[], Int[]
     else
         files = filter(f -> isfile(f), files)
-        dates = [DateTime(stat(f).mtime) for f in files]
+        dates = [unix2datetime(stat(f).mtime) for f in files]
         bytes = [stat(f).size for f in files]
         return files, dates, bytes
     end

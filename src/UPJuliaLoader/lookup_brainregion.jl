@@ -26,8 +26,8 @@ function lookup_brainregion(electrode, probeserial)
     return brainregion
 end
 
-# Helper stub
-function get_brain_regions()
-    # Should return a DataFrame with columns: serial, min_electrode, max_electrode, region
-    return DataFrame(serial=Int[], min_electrode=Int[], max_electrode=Int[], region=String[])
-end
+# # Helper stub
+# function get_brain_regions()
+#     # Should return a DataFrame with columns: serial, min_electrode, max_electrode, region
+#     return DataFrame(serial=Int[], min_electrode=Int[], max_electrode=Int[], region=String[])
+# end
